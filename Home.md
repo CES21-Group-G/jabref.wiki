@@ -19,3 +19,7 @@ _The programming language heavily used in this project is Java, therefore this f
 _Many companies already use this framework for internal testing of their services and REST APIs, so this project is the maintenance/evolution stage._
 
 _The project is still alive since new issues are being added as recent as in February 2021, and at this time there are around 70 active issues._
+
+## Issues
+
+* [Issue #7633](wiki/Issue-1:-Issue-%237633)
