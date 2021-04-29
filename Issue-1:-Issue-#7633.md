@@ -17,8 +17,13 @@ In order to be able to automatically reproduce the fix, the first step was to bu
 Then, the issue is fixed. According to the description, removing the curly braces before executing the query to the API should suffice.
 
 ## Solution
+After building the test case that detects the issue, the source code of the ArXiv file was explored, particularly the "findFullText" method because that is the one that is being tested. This method takes an instance of a BibEntry as argument. This class holds the query parameters that will be used to construct the query that will be sent to the ArXiv API. The query will ultimately be used to retrieve the search results from the API.
 
+However, this method delegates the BibEntry argument to the "searchForEntries". This method ultimately builds the query, and performs the search on the API. At some point in this method, the parameter for Title of the BibEntry object is checked, and is used on the query if it exists. This is where the issue could be fixed. Since it uses Optionals, an extra map method was added to remove the curly braces. 
 
+For that, the StringUtil class of the project was explored to check if a method which accomplishes the removal of curly braces already exists. Since it was not found (the closest one was a method that removed the curly braces of uppercase letters), an extra method was added to this class. This extra method, "removeBracesAroundCapitalizedWords", tries to find a match for the regex this issue is looking for (capitalised words wrapped in curly braces), and removes the curly braces.
+
+After debugging, this method accomplishes the removal of curly braces. However, the test case still failed. This was due to a final check that the "searchForEntries" method did just before returning the result. It checks for string similarity between the Title field of the BibEntry and the title of the search result. Therefore, the removal the curly braces was needed again for this check.
 
 <!--
 * issues. Identify the issue, using the issue system of the project (GitHub, Bitbucket, Track, etc.), study it, and describe it very shortly, compiling the most relevant information you found about it.
