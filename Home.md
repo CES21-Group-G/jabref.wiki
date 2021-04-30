@@ -1,6 +1,6 @@
 # JabRef
 
-_Zerocode was the selected software product of Group G for the Maintenance/Evolution Project of the CES (Software Evolution and Program Comprehension) course._
+Jab was the selected software product of Group G for the Maintenance/Evolution Project of the CES (Software Evolution and Program Comprehension) course.
 
 The group is constituted by:
 - (up202003569) Bruno Meira
@@ -8,18 +8,23 @@ The group is constituted by:
 - (up202001526) Tiago Maia
 
 ## Project Description  
-_Zerocode is an open source framework that simplifies building and automation of tests for APIs. The users can simply declare the tests in simple JSON or YAML files (following the pre-defined structured), and Zerocode can read, parse and execute them. Then, the tests can be easily executed, in JUnit for instance, by simply using a custom annotation ("Scenario") and pointing to the defined JSON/YAML file._
 
-_This framework simplifies and eases maintainability of API tests, and can be easily employed not only to validate the API endpoints, but to also do load/stress testing and performance testing_
+JabRef is an open-source, cross-platform citation and reference management software. It provides a Graphical User Interface that allows its users, typically academics, to search and import data from publicly available scientific databases, and manage them locally. Apart from the collection and organisation of references, this tool also has high emphasis on interoperability.
 
-_The programming language heavily used in this project is Java, therefore this framework is specially indicated to work together with JUnit to test REST APIs developed with Spring, Kafka distributed streams, and other Java-based implementations. This was one of the reasons why the team chose this project since, in terms of programming languages, Java or C# were the preferred ones._
+A part of the academic work is to write scientific papers and articles, and, depending on the field, LaTeX is one of the preferred document preparation software systems. Alternatives are Microsoft Word or LibreOffice, but these systems have a more "What You See Is What You Get" approach to document preparation, and therefore LaTeX has been the incresingly adopted since the writer can just write plain text and worry about the styling separately and easily make it consistent along the document and across documents. For the management of reference within a LaText document, BibTex is usually used. It is a reference management tool that again focus on making it easy and consistent to cite sources and to management them.
+
+JabRef is ideal for the academics which use this type of document preparation software, since it uses BibTeX and BibLaTeX as its native formats.
+
+The programming language heavily used in this project is Java and other Java-based implementations. This was one of the reasons why the team chose this project since, in terms of programming languages, Java or C# were the preferred ones.
 
 ## Project Status
 
-_Many companies already use this framework for internal testing of their services and REST APIs, so this project is the maintenance/evolution stage._
+As previously stated, JabRef has a target audience of academics, and is already widely used. Its first release was in 2003, so this project is the maintenance/evolution stage. 
 
-_The project is still alive since new issues are being added as recent as in February 2021, and at this time there are around 70 active issues._
+The project has a large community working on the software product, and new issues are frequently added to its GitHub page. Most are related to improvements of specific features or correction of bugs detected while using the GUI.
 
 ## Issues
+
+The group has selected the following issues. Details can be found on their own wiki pages.
 
 * [Issue #7633](wiki/Issue-1:-Issue-%237633)
