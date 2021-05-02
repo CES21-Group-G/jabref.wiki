@@ -1,4 +1,4 @@
-# [Issue #7633](https://github.com/JabRef/jabref/issues/7633): Unable to download arXiv PDFs if Title contains curly brackets #7633
+# [Issue #7633](https://github.com/JabRef/jabref/issues/7633): Unable to download arXiv PDFs if Title contains curly brackets
 
 This is issue is related to the fetcher of articles from arXiv, a free distribution service and an open-access archive for articles. ArXiv offers a public API access, allowing easy access and interoperability to the article that this service hosts.
 
@@ -12,18 +12,24 @@ Firstly, the team should reproduce the bug. Then, building one or more test case
 * [ArXivTest](https://github.com/CES21-Group-G/jabref/blob/main/src/test/java/org/jabref/logic/importer/fetcher/ArXivTest.java): the class that has test cases for ArXiv.
 
 ## Design of the Fix
-In order to be able to automatically reproduce the fix, the first step was to build test cases that fail due to the raised issue. These test cases not only detect the issue, but can also prove that the issue is fixed and can be used in the future for regression testing
+In order to be able to automatically reproduce the fix, the first step was to build test cases that fail due to the raised issue. These test cases not only detect the issue, but can also prove that the issue is fixed and can be used in the future for regression testing.
 
 Then, the issue is fixed. According to the description, removing the curly braces before executing the query to the API should suffice.
 
 ## Solution
-After building the test case that detects the issue, the source code of the ArXiv file was explored, particularly the "findFullText" method because that is the one that is being tested. This method takes an instance of a BibEntry as argument. This class holds the query parameters that will be used to construct the query that will be sent to the ArXiv API. The query will ultimately be used to retrieve the search results from the API.
+After building the test cases that detect the issue (in Figure 1), the source code of the ArXiv file was explored, particularly the **_findFullText_** method because that is the one that is being tested. This method takes an instance of a BibEntry as argument. This class holds the query parameters that will be used to construct the query that will be sent to the ArXiv API. The query will ultimately be used to retrieve the search results from the API.
 
-However, this method delegates the BibEntry argument to the "searchForEntries". This method ultimately builds the query, and performs the search on the API. At some point in this method, the parameter for Title of the BibEntry object is checked, and is used on the query if it exists. This is where the issue could be fixed. Since it uses Optionals, an extra map method was added to remove the curly braces. 
+![ArXivTest.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-arxivtest.png)
 
-For that, the StringUtil class of the project was explored to check if a method which accomplishes the removal of curly braces already exists. Since it was not found (the closest one was a method that removed the curly braces of uppercase letters), an extra method was added to this class. This extra method, "removeBracesAroundCapitalizedWords", tries to find a match for the regex this issue is looking for (capitalised words wrapped in curly braces), and removes the curly braces.
+However, this method delegates the BibEntry argument to the **_searchForEntries_**. This method ultimately builds the query, and performs the search on the API. At some point in this method, the parameter for Title of the BibEntry object is checked, and is used on the query if it exists. This is where the issue could be fixed. Since it uses Optionals, an extra map method was added to remove the curly braces. 
 
-After debugging, this method accomplishes the removal of curly braces. However, the test case still failed. This was due to a final check that the "searchForEntries" method did just before returning the result. It checks for string similarity between the Title field of the BibEntry and the title of the search result. Therefore, the removal the curly braces was needed again for this check.
+For that, the StringUtil class of the project was explored to check if a method which accomplishes the removal of curly braces already exists. Since it was not found (the closest one was a method that removed the curly braces of uppercase letters), an extra method was added to this class. This extra method, **_removeBracesAroundCapitalizedWords_**, tries to find a match for the regex this issue is looking for (capitalised words wrapped in curly braces), and removes the curly braces.
+
+![StringUtil.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-stringutil.png)
+
+After debugging, this method accomplishes the removal of curly braces. However, the test case still failed. This was due to a final check that the **_searchForEntries_** method did just before returning the result. It checks for string similarity between the Title field of the BibEntry and the title of the search result. Therefore, the removal the curly braces was needed again for this check.
+
+![ArXiv.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-arxiv.png)
 
 <!--
 * issues. Identify the issue, using the issue system of the project (GitHub, Bitbucket, Track, etc.), study it, and describe it very shortly, compiling the most relevant information you found about it.
