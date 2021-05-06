@@ -28,3 +28,4 @@ The project has a large community working on the software product, and new issue
 The group has selected the following issues. Details can be found on their own wiki pages.
 
 * [Issue #7633](wiki/Issue-1:-Issue-%237633)
+* [Issue #6966](wiki/Issue-2:-Issue-%236966)
