@@ -25,16 +25,15 @@ Then, the issue is fixed. According to the description, removing the curly brace
 
 ## Solution
 
-After building the test cases that detect the issue (in Figure 1), the source code of the ArXiv file was explored, particularly the **_findFullText_** method because that is the one that is being tested. This method takes an instance of a BibEntry as argument. This class holds the query parameters that will be used to construct the query that will be sent to the ArXiv API. The query will ultimately be used to retrieve the search results from the API.
+First we started by analysing the code used in the class where the problem was occuring, the OpenExternalFileAction, in that class we concluded that it was implemented some logic to deal only with one file selected so we though that the best way to deal with this issue was to add a new option to open multiple files instead of changing the class already existent. We then created the class named OpenMultipleExternalFilesAction (in Figure 1). The new class would have some logic to first define a max number of files to be opened ( the constant "maxNumberOfFiles" ) so that if the developers want to change the values later they can, after that we created some logic to iterate over the objects that were selected and to apply the same logic to open the files as the single file opening class does.
 
 ![Newclass.java](https://github.com/tiago-maia/PicturesForCES/blob/main/newclass.PNG)
 
-However, this method delegates the BibEntry argument to the **_searchForEntries_**. This method ultimately builds the query, and performs the search on the API. At some point in this method, the parameter for Title of the BibEntry object is checked, and is used on the query if it exists. This is where the issue could be fixed. Since it uses Optionals, an extra map method was added to remove the curly braces. 
+After having a new logic ready to be used we had to change the class that creates the options that are displayed when the user clicks on the right button of the mouse. That class is the RightClickMenu.java (Figure 2). After some brief inspection we concluded that we needed to create a new action in the class StandardActions.java (Figure 3) to be used in the RightClickMenu class. So we created a new action and used in the RightclickMenu class to call our new OpenMultipleExternalFilesAction class.
 
-For that, the StringUtil class of the project was explored to check if a method which accomplishes the removal of curly braces already exists. Since it was not found (the closest one was a method that removed the curly braces of uppercase letters), an extra method was added to this class. This extra method, **_removeBracesAroundCapitalizedWords_**, tries to find a match for the regex this issue is looking for (capitalised words wrapped in curly braces), and removes the curly braces.
+![RightClickMenu.java](https://github.com/tiago-maia/PicturesForCES/blob/main/openMultiple.PNG)
 
-![StringUtil.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-stringutil.png)
+![StandardActions.java](https://github.com/tiago-maia/PicturesForCES/blob/main/standardAction.PNG)
 
-After debugging, this method accomplishes the removal of curly braces. However, the test case still failed. This was due to a final check that the **_searchForEntries_** method did just before returning the result. It checks for string similarity between the Title field of the BibEntry and the title of the search result. Therefore, the removal the curly braces was needed again for this check.
+Finished the implementation we compiled and runned the aplication to test our new feature and conclude that is indeed working.
 
-![ArXiv.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-arxiv.png)
