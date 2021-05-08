@@ -18,10 +18,7 @@ Firstly, the team should reproduce the bug by creating some entries and testing 
 * [OpenMultipleExternalFilesAction](jabref\src\main\java\org\jabref\gui\maintable\OpenMultipleExternalFilesAction.java) : the new class created to implement the logic of opening multiple files at the same time
 
 ## Design of the Fix
-In order to be able to automatically reproduce the fix, the first step was to build test cases that fail due to the raised issue. These test cases not only detect the issue, but can also prove that the issue is fixed and can be used in the future for regression testing.
-
-Then, the issue is fixed. According to the description, removing the curly braces before executing the query to the API should suffice.
-
+Given some time to think about it the team agreed to create a new class instead of changing the current one so that the logic of opening a single file doesn't get lost and so that the class to open multiple files ( the new one to be implemented ) could have later some more advanced logic to deal with multiple files and optimize the process if needed. After creating the new class and add the option to be called using the right button of the mouse the issue was fixed.
 
 ## Solution
 
