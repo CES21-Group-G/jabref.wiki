@@ -13,8 +13,9 @@ Firstly, the team should reproduce the bug by creating some entries and testing 
 
 ## Source Code files
 
-* [ArXiv](https://github.com/CES21-Group-G/jabref/blob/main/src/main/java/org/jabref/logic/importer/fetcher/ArXiv.java): the class responsible for fetching article from arXiv.
-* [ArXivTest](https://github.com/CES21-Group-G/jabref/blob/main/src/test/java/org/jabref/logic/importer/fetcher/ArXivTest.java): the class that has test cases for ArXiv.
+* [StandardActions.java](https://github.com/CES21-Group-G/jabref/blob/main/src/main/java/org/jabref/gui/actions/StandardActions.java): the class responsible for having a list of possible Actions to be executed
+* [RightClickMenu.java](https://github.com/CES21-Group-G/jabref/blob/main/src/main/java/org/jabref/gui/maintable/RightClickMenu.java): the class that responsible for having logic of opening a context menu when the user click on the right button of the mouse
+* [OpenMultipleExternalFilesAction](jabref\src\main\java\org\jabref\gui\maintable\OpenMultipleExternalFilesAction.java) : the new class created to implement the logic of opening multiple files at the same time
 
 ## Design of the Fix
 In order to be able to automatically reproduce the fix, the first step was to build test cases that fail due to the raised issue. These test cases not only detect the issue, but can also prove that the issue is fixed and can be used in the future for regression testing.
