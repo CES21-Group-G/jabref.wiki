@@ -24,7 +24,7 @@ Then, the issue is fixed. According to the description, removing the curly brace
 
 
 ## Solution
-<!--
+
 After building the test cases that detect the issue (in Figure 1), the source code of the ArXiv file was explored, particularly the **_findFullText_** method because that is the one that is being tested. This method takes an instance of a BibEntry as argument. This class holds the query parameters that will be used to construct the query that will be sent to the ArXiv API. The query will ultimately be used to retrieve the search results from the API.
 
 ![Newclass.java](https://github.com/tiago-maia/PicturesForCES/blob/main/newclass.PNG)
@@ -38,4 +38,3 @@ For that, the StringUtil class of the project was explored to check if a method 
 After debugging, this method accomplishes the removal of curly braces. However, the test case still failed. This was due to a final check that the **_searchForEntries_** method did just before returning the result. It checks for string similarity between the Title field of the BibEntry and the title of the search result. Therefore, the removal the curly braces was needed again for this check.
 
 ![ArXiv.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-arxiv.png)
--->
