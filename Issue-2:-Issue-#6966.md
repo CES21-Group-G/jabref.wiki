@@ -27,7 +27,7 @@ Then, the issue is fixed. According to the description, removing the curly brace
 <!--
 After building the test cases that detect the issue (in Figure 1), the source code of the ArXiv file was explored, particularly the **_findFullText_** method because that is the one that is being tested. This method takes an instance of a BibEntry as argument. This class holds the query parameters that will be used to construct the query that will be sent to the ArXiv API. The query will ultimately be used to retrieve the search results from the API.
 
-![ArXivTest.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-arxivtest.png)
+![Newclass.java](https://github.com/tiago-maia/PicturesForCES/blob/main/newclass.PNG)
 
 However, this method delegates the BibEntry argument to the **_searchForEntries_**. This method ultimately builds the query, and performs the search on the API. At some point in this method, the parameter for Title of the BibEntry object is checked, and is used on the query if it exists. This is where the issue could be fixed. Since it uses Optionals, an extra map method was added to remove the curly braces. 
 
