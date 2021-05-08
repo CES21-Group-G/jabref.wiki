@@ -5,19 +5,14 @@ This issue is related to the user experience of the JabRef. The bibliographic re
 In addition, the user may select several entries. Again once right-clicked, a list of possible actions is shown to the user, but the "open file" action is disabled. If the user wants to open all the pdfs of the selected entries, it would have to be done one-ny-ome.
 
 This issue focus on enabling the "open file" action for a bulk of files, those which are selected.
-<!--
-This is issue is related to the fetcher of articles from arXiv, a free distribution service and an open-access archive for articles. ArXiv offers a public API access, allowing easy access and interoperability to the article that this service hosts.
-
-JabRef, as a reference management tool, provides a way to easily fetch the articles from many services, and one of them is arXiv. However, it was detected that the class dedicated to fetch articles from this service is unable to find the links whose article title has curly braces. The author of the issue had interoperability problems when using a third-party resource to pull in several BibTex sources at once, because it was automatically putting the braces around capitalised words. However, the third-party resources was not specified.
--->
 
 ## Requirements
-<!--
-Firstly, the team should reproduce the bug. Then, building one or more test cases that are able to detect it, and make the necessary fixes on the source code so that the designed test cases pass.
--->
+
+Firstly, the team should reproduce the bug by creating some entries and testing that indeed the open file option is disabled when multiple entries are selected. Then make the necessary fixes on the source code so that the designed use case starts working.
+
 
 ## Source Code files
-<!--
+
 * [ArXiv](https://github.com/CES21-Group-G/jabref/blob/main/src/main/java/org/jabref/logic/importer/fetcher/ArXiv.java): the class responsible for fetching article from arXiv.
 * [ArXivTest](https://github.com/CES21-Group-G/jabref/blob/main/src/test/java/org/jabref/logic/importer/fetcher/ArXivTest.java): the class that has test cases for ArXiv.
 
@@ -25,7 +20,7 @@ Firstly, the team should reproduce the bug. Then, building one or more test case
 In order to be able to automatically reproduce the fix, the first step was to build test cases that fail due to the raised issue. These test cases not only detect the issue, but can also prove that the issue is fixed and can be used in the future for regression testing.
 
 Then, the issue is fixed. According to the description, removing the curly braces before executing the query to the API should suffice.
--->
+
 
 ## Solution
 <!--
