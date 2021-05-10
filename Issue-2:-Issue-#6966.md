@@ -4,10 +4,15 @@ This issue is related to the user experience of the JabRef. The bibliographic re
 
 In addition, the user may select several entries. Again once right-clicked, a list of possible actions is shown to the user, but the "open file" action is disabled. If the user wants to open all the pdfs of the selected entries, it would have to be done one-ny-ome.
 
-This issue focus on enabling the "open file" action for a bulk of files, those which are selected. The following images demonstrate the issue
+This issue focus on enabling the "open file" action for a bulk of files, those which are selected. The following images demonstrate the issue.
 
-![One File](https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-01.png)
-![Two File, disabled](https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-02.png)
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-01.png" width="70%">
+
+**Figure 1**. "Open file" open is enabled.
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-02.png" width="70%">
+
+**Figure 2**. "Open file" open is disabled when multiple entries are selected.
 
 ## Requirements
 
@@ -30,13 +35,25 @@ In addition, the original OpenExternalFileAction only opens one file of one entr
 
 ![Newclass.java](https://github.com/tiago-maia/PicturesForCES/blob/main/newclass.PNG)
 
+**Figure 3**. Source code of the _OpenExternalFileAction_ class
+
 After having a new logic ready to be used, we had to change the class that creates the options that are displayed when the user clicks on the right button of the mouse. That class is the RightClickMenu.java (Figure 4). After some brief inspection we concluded that we needed to create a new action in the class StandardActions.java (Figure 5) to be used in the RightClickMenu class. So we created a new action and used in the RightclickMenu class to call our new OpenMultipleExternalFilesAction class.
 
 ![RightClickMenu.java](https://github.com/tiago-maia/PicturesForCES/blob/main/openMultiple.PNG)
 
+**Figure 4**. Source code of the _RightClickMenu_ class
+
 ![StandardActions.java](https://github.com/tiago-maia/PicturesForCES/blob/main/standardAction.PNG)
+
+**Figure 5**. Source code of the _StandardActions_ class
 
 Once the implementation was finished, we compiled and ran the application to test our new feature and conclude that is indeed working. The following images demonstrate the manual testing done on the new feature.
 
-![Fixes of issue](https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-03.png)
-![Check for max number of files](https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-04.png)
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-03.png" width="70%">
+
+**Figure 6**. "Open multiple files" option menu that, once clicked, opens all the files of the selected entries.
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-04.png" width="70%">
+
+**Figure 7**. Prompt error message that is displayed when the combined total of files exceeds the maximum allowed, 20. In this case, 
+that selected entry had more than 20 files associated.
