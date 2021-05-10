@@ -2,7 +2,25 @@
 
 This issue is related to the fetcher of articles from arXiv, a free distribution service and an open-access archive for articles. ArXiv offers a public API access, allowing easy access and interoperability to the article that this service hosts.
 
-JabRef, as a reference management tool, provides a way to easily fetch the articles from many services, and one of them is arXiv. However, it was detected that the class dedicated to fetch articles from this service is unable to find the links whose article title has curly braces. The author of the issue had interoperability problems when using a third-party resource to pull in several BibTex sources at once, because it was automatically putting the braces around capitalised words. However, the third-party resources was not specified.
+JabRef, as a reference management tool, provides a way to easily fetch the articles from many services, and one of them is arXiv. However, it was detected that the class dedicated to fetch articles from this service is unable to find the links whose article title has curly braces. The author of the issue had interoperability problems when using a third-party resource to pull in several BibTex sources at once, because it was automatically putting the braces around capitalised words. However, the third-party resources was not specified. 
+
+The following images demonstrate the issue.
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix01/fix01-02.png" width="70%">
+
+**Figure 1**. Addition of an entry, used to added an entry with curly braces on the title, and one without
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix01/fix01-03.png" width="70%">
+
+**Figure 2**. Get the full text option, used to get the pdf file of that entry.
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix01/fix01-04.png" width="70%">
+
+**Figure 3**. Get the full text option on a valid entry, fetches the pdf
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix01/fix01-06.png" width="70%">
+
+**Figure 4**. Get the full text option on an invalid entry (one with the curly braces), prompts an error message
 
 ## Requirements
 Firstly, the team should reproduce the bug. Then, building one or more test cases that are able to detect it, and make the necessary fixes on the source code so that the designed test cases pass.
@@ -29,7 +47,13 @@ For that, the StringUtil class of the project was explored to check if a method 
 
 After debugging, this method accomplishes the removal of curly braces. However, the test case still failed. This was due to a final check that the **_searchForEntries_** method did just before returning the result. It checks for string similarity between the Title field of the BibEntry and the title of the search result. Therefore, the removal the curly braces was needed again for this check.
 
-![ArXiv.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-arxiv.png)
+![ArXiv.java](https://github.com/CES21-Group-G/resources/blob/master/filediff-arxiv.png).
+
+In addition to the unit tests, some manual testing was also conducted to check if the proposed fix was evident in the application. The following image shows the issue fixed, as once the "get full text" option is clicked, the application fetches the pdf file for an entry that has curly braces on the title.
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/fix01/fix01-07.png" width="70%">
+
+Finally, a pull request was created. However, another solution had been reached prior to our solution. It removes every curly braces in a title instead of just the ones around capitalised words, which was the cause of the issue. One of the authors commented on our pull request, and did not see any need to create a more complex and specific logic to remove the curly braces.
 
 <!--
 * issues. Identify the issue, using the issue system of the project (GitHub, Bitbucket, Track, etc.), study it, and describe it very shortly, compiling the most relevant information you found about it.
