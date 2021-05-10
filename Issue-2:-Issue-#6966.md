@@ -33,7 +33,7 @@ First we started by analysing the code used in the class where the problem was o
 
 In addition, the original OpenExternalFileAction only opens one file of one entry. However, entries can have multiple files and our new class opens all the files of each entry instead of just the first.
 
-![Newclass.java](https://github.com/tiago-maia/PicturesForCES/blob/main/newclass.PNG)
+![Newclass.java](https://github.com/tiago-maia/PicturesForCES/blob/main/Capture.PNG)
 
 **Figure 3**. Source code of the _OpenExternalFileAction_ class
 
