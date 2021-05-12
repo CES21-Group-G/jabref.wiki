@@ -8,7 +8,7 @@ The following UML diagram and images demonstrate the issue.
 
 <img src="https://github.com/CES21-Group-G/resources/blob/master/uml-issue-1.png" width="40%">
 
-**Figure 1**. Use case diagram of the fetching process of a file
+**Figure 1**. Activity diagram of the fetching process of a file
 
 <img src="https://github.com/CES21-Group-G/resources/blob/master/fix01/fix01-02.png" width="70%">
 
