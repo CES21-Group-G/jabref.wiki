@@ -4,7 +4,7 @@ This issue is related to the fetcher of articles from arXiv, a free distribution
 
 JabRef, as a reference management tool, provides a way to easily fetch the articles from many services, and one of them is arXiv. However, it was detected that the class dedicated to fetch articles from this service is unable to find the links whose article title has curly braces. The author of the issue had interoperability problems when using a third-party resource to pull in several BibTex sources at once, because it was automatically putting the braces around capitalised words. However, the third-party resources was not specified. 
 
-The following UML diagram and images demonstrate the issue.
+The following UML diagram succinctly illustrate the logic behind fetching a file from an entry, and the images demonstrate the issue.
 
 <img src="https://github.com/CES21-Group-G/resources/blob/master/uml-issue-1.png" width="40%">
 
