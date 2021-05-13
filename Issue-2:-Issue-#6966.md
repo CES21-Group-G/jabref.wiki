@@ -4,23 +4,23 @@ This issue is related to the user experience of the JabRef. The bibliographic re
 
 In addition, the user may select several entries. Again once right-clicked, a list of possible actions is shown to the user, but the "open file" action is disabled. If the user wants to open all the pdfs of the selected entries, it would have to be done one-ny-one.
 
-This issue focus on enabling the "open file" action for a bulk of files, those which are selected. The following UML and images demonstrate the issue.
-
-<img src="https://github.com/CES21-Group-G/resources/blob/master/uml-issue-2.png" width="50%">
-
-**Figure 1**. Use case diagram for the right click menu of selected entries.
+This issue focus on enabling the "open file" action for a bulk of files, those which are selected. The following images demonstrate the issue.
 
 <img src="https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-01.png" width="70%">
 
-**Figure 2**. "Open file" open is enabled.
+**Figure 1**. "Open file" open is enabled.
 
 <img src="https://github.com/CES21-Group-G/resources/blob/master/fix02/fix02-02.png" width="70%">
 
-**Figure 3**. "Open file" open is disabled when multiple entries are selected.
+**Figure 2**. "Open file" open is disabled when multiple entries are selected.
 
 ## Requirements
 
-Firstly, the team should reproduce the bug by creating some entries and testing that indeed the open file option is disabled when multiple entries are selected. Then make the necessary fixes on the source code so that the designed use case starts working. 
+Firstly, the team should reproduce the bug by creating some entries and testing that indeed the open file option is disabled when multiple entries are selected. Then make the necessary fixes on the source code so that the designed use case starts working. The following UM L diagram displays the proposed use case, where the user should be able to open multiple files when more than one entry are selected.
+
+<img src="https://github.com/CES21-Group-G/resources/blob/master/uml-issue-2.png" width="50%">
+
+**Figure 3**. Use case diagram for the right click menu of selected entries.
 
 ## Source Code files
 
