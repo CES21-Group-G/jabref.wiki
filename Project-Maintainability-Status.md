@@ -1,6 +1,6 @@
 # Project Maintainability Status
 
-JabRef is a mature software product, as it was first released in 2003 and been receiving continuous support ever since. In this wiki page, the group is evaluating the maintainability status of this project according to 3 criteria: source-code, documentation, and community support. The evaluation follows a 1-5 scale, 1 begin the worst, and 5 being the best.
+JabRef is a mature software product, as it was first released in 2003 and has been receiving continuous support ever since. In this wiki page, the group is evaluating the maintainability status of this project according to 3 criteria: source-code, documentation, and community support. The evaluation follows a 1-5 scale, 1 begin the worst, and 5 being the best.
 
 ## Source-code
 
@@ -14,11 +14,19 @@ Finally, there is an extensive test suite that covers a lot the source code, and
 
 ## Documentation
 
-As stated before, the documentation within the codebase is efficient and easy to understand. In addition, JabRef has two extensive online documentation pages, one for regular users and one dedicated for [developers](https://devdocs.jabref.org). For the team, The latter was very useful in the initial stages of the project, particularly in setting up the workspace for development. It was not as straightforward as just pushing the 'run' button in the IntelliJ IDE, and this page provides a step-by-step guide to setting it up correctly, and even with support of an Youtube video. 
+As stated before, the documentation within the codebase is efficient and easy to understand. In addition, JabRef has two extensive online documentation pages, one for regular users and one dedicated for [developers](https://devdocs.jabref.org). For the team, the latter was very useful in the initial stages of the project, particularly in setting up the workspace for development. It was not as straightforward as just pushing the 'run' button in the IntelliJ IDE, and this page provides a step-by-step guide to setting it up correctly, and even with support of Youtube videos. 
 
 Finally, this development page also provides guidance and code standards to newcomers, gives an high-level overview of the architecture of the software project, and provides a development strategy.
 
 **Rate:** 5
+
+## Community Support
+
+The addition of new issues is very regular (around 5 per week), granular, and a few of them labelled. The label 'good first issue' is a useful label for newcomers to the project, such as the members of this team, that allows them to easily find minor issues that helps to get accustomed to the project. The customers' web page has a ['Propose new feature'](to https://discourse.jabref.org/c/features/6) sub-page, that allows regular users to post issues to the project. The correct linkage between these issues and the issues from the version control repository was not found.
+
+The issue are quickly picked up by some contributor, and the once the pull request is made, there is a quick feedback from one of the maintainers. For the issues addressed in this project, it took one or two days to get a response from one of the maintainers.
+
+**Rate:** 4
 
 
 
