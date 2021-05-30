@@ -22,7 +22,7 @@ Finally, this development page also provides guidance and code standards to newc
 
 ## Community Support
 
-The addition of new issues is very regular (around 5 per week), granular, and a few of them labelled. The label 'good first issue' is a useful label for newcomers to the project, such as the members of this team, that allows them to easily find minor issues that helps to get accustomed to the project. The customers' web page has a ['Propose new feature'](to https://discourse.jabref.org/c/features/6) sub-page, that allows regular users to post issues to the project. The correct linkage between these issues and the issues from the version control repository was not found.
+The addition of new issues is very regular (around 5 per week), granular, and a few of them labelled. The label 'good first issue' is a useful label for newcomers to the project, such as the members of this team, that allows them to easily find minor issues that helps to get accustomed to the project. The customers' web page has a ['Propose new feature'](https://discourse.jabref.org/c/features/6) sub-page, that allows regular users to post issues to the project. The correct linkage between these issues and the issues from the version control repository was not found.
 
 The issue are quickly picked up by some contributor, and the once the pull request is made, there is a quick feedback from one of the maintainers. For the issues addressed in this project, it took one or two days to get a response from one of the maintainers.
 
